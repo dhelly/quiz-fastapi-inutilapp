@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request, Form, HTTPException
+from fastapi import FastAPI, Request, Form, HTTPException, UploadFile, File
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse, JSONResponse
@@ -249,3 +249,134 @@ async def questao_detalhe(request: Request, questao_id: int):
             "proxima_id": get_next_question_id(questao_id)
         }
     )
+
+@app.get("/admin", name="admin_panel")
+async def admin_panel(request: Request):
+    """Painel administrativo para gerenciar o quiz"""
+    return templates.TemplateResponse(
+        "admin.html",
+        {
+            "request": request,
+            "total_questoes": len(quiz_perguntas),
+            "arquivo_atual": QUIZ_DATA_FILE,
+            "questoes": quiz_perguntas
+        }
+    )
+
+@app.post("/api/upload-json", name="upload_json")
+async def upload_json_file(file: UploadFile = File(...)):
+    """Faz upload de um novo arquivo JSON"""
+    try:
+        # Verifica se é um arquivo JSON
+        if not file.filename.endswith('.json'):
+            raise HTTPException(status_code=400, detail="Apenas arquivos JSON são permitidos")
+        
+        # Lê o conteúdo do arquivo
+        content = await file.read()
+        
+        # Valida o JSON
+        try:
+            dados_validados = json.loads(content)
+            if not isinstance(dados_validados, list):
+                raise ValueError("O JSON deve conter uma lista de questões")
+        except json.JSONDecodeError as e:
+            raise HTTPException(status_code=400, detail=f"JSON inválido: {e}")
+        
+        # Salva o arquivo
+        with open(QUIZ_DATA_FILE, 'wb') as f:
+            f.write(content)
+        
+        # Recarrega os dados
+        success = load_and_initialize_quiz_data()
+        
+        if success:
+            return JSONResponse({
+                "message": f"Arquivo {file.filename} carregado com sucesso! {len(quiz_perguntas)} questões carregadas.",
+                "total_questoes": len(quiz_perguntas)
+            })
+        else:
+            raise HTTPException(status_code=500, detail="Erro ao carregar os dados do novo arquivo")
+            
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro no upload: {str(e)}")
+
+@app.post("/api/save-json", name="save_json")
+async def save_json_data(request: Request):
+    """Salva dados JSON via texto"""
+    try:
+        data = await request.json()
+        json_text = data.get('json_data', '')
+        
+        if not json_text.strip():
+            raise HTTPException(status_code=400, detail="JSON vazio")
+        
+        # Valida o JSON
+        try:
+            dados_validados = json.loads(json_text)
+            if not isinstance(dados_validados, list):
+                raise ValueError("O JSON deve conter uma lista de questões")
+        except json.JSONDecodeError as e:
+            raise HTTPException(status_code=400, detail=f"JSON inválido: {e}")
+        
+        # Salva o arquivo
+        with open(QUIZ_DATA_FILE, 'w', encoding='utf-8') as f:
+            json.dump(dados_validados, f, ensure_ascii=False, indent=2)
+        
+        # Recarrega os dados
+        success = load_and_initialize_quiz_data()
+        
+        if success:
+            return JSONResponse({
+                "message": f"Dados salvos com sucesso! {len(quiz_perguntas)} questões carregadas.",
+                "total_questoes": len(quiz_perguntas)
+            })
+        else:
+            raise HTTPException(status_code=500, detail="Erro ao carregar os dados salvos")
+            
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro ao salvar: {str(e)}")
+
+@app.get("/api/download-json", name="download_json")
+async def download_json():
+    """Faz download do arquivo JSON atual"""
+    if os.path.exists(QUIZ_DATA_FILE):
+        with open(QUIZ_DATA_FILE, 'r', encoding='utf-8') as f:
+            content = f.read()
+        return JSONResponse(
+            content=json.loads(content),
+            media_type="application/json",
+            headers={"Content-Disposition": f"attachment; filename={QUIZ_DATA_FILE}"}
+        )
+    else:
+        raise HTTPException(status_code=404, detail="Arquivo não encontrado")
+
+@app.post("/api/reset-to-default", name="reset_to_default")
+async def reset_to_default():
+    """Restaura o JSON padrão"""
+    try:
+        with open(QUIZ_DATA_FILE, 'w', encoding='utf-8') as f:
+            f.write(FALLBACK_QUIZ_JSON)
+        
+        # Recarrega os dados
+        success = load_and_initialize_quiz_data()
+        
+        if success:
+            return JSONResponse({
+                "message": "Dados restaurados para o padrão!",
+                "total_questoes": len(quiz_perguntas)
+            })
+        else:
+            raise HTTPException(status_code=500, detail="Erro ao carregar dados padrão")
+            
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro ao restaurar: {str(e)}")
+
+@app.get("/api/current-json", name="current_json")
+async def get_current_json():
+    """Retorna o JSON atual formatado"""
+    if os.path.exists(QUIZ_DATA_FILE):
+        with open(QUIZ_DATA_FILE, 'r', encoding='utf-8') as f:
+            content = f.read()
+        return JSONResponse(content=json.loads(content))
+    else:
+        return JSONResponse(content=json.loads(FALLBACK_QUIZ_JSON))

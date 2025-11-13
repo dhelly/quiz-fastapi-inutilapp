@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Gerenciar Quiz</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --error-color: #dc2626;
+            --bg-dark: #1f2937;
+            --bg-card: #374151;
+            --text-light: #f9fafb;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-light); 
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 20px auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: var(--bg-card); 
+            padding: 25px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid #4b5563;
+            margin-bottom: 25px;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .column {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: var(--bg-dark);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4b5563;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary-color);
+            background: var(--bg-dark);
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 400px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border: 1px solid #4b5563;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success { background: var(--success-color); }
+        .btn-warning { background: var(--warning-color); }
+        .btn-error { background: var(--error-color); }
+        .btn-secondary { background: #6b7280; }
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #4b5563;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: var(--bg-dark);
+        }
+        
+        .questoes-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .questao-item {
+            background: var(--bg-dark);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: none;
+        }
+        
+        .alert-success { background: var(--success-color); }
+        .alert-error { background: var(--error-color); }
+        
+        .action-panel {
+            background: var(--bg-dark);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .action-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 1px solid #4b5563;
+            padding-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Painel de Administração</h1>
+            <p>Gerenciar dados do Quiz Jurídico</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">{{ total_questoes }}</div>
+                <div>Total de Questões</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ arquivo_atual }}</div>
+                <div>Arquivo Atual</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('editor')">📝 Editor JSON</div>
+                <div class="tab" onclick="showTab('upload')">📁 Upload Arquivo</div>
+                <div class="tab" onclick="showTab('questoes')">📊 Visualizar Questões</div>
+            </div>
+
+            <!-- Alertas -->
+            <div id="alertSuccess" class="alert alert-success"></div>
+            <div id="alertError" class="alert alert-error"></div>
+
+            <!-- Tab 1: Editor JSON -->
+            <div id="editor" class="tab-content active">
+                <h3>Editor de JSON</h3>
+                <p>Edite diretamente o JSON das questões abaixo:</p>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <textarea id="jsonEditor" placeholder="Cole seu JSON aqui..."></textarea>
+                    </div>
+                    <div class="column">
+                        <div class="action-panel">
+                            <div class="action-title">📋 Ações do Editor</div>
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="saveJson()">
+                                    💾 Salvar JSON
+                                </button>
+                                <button class="btn" onclick="loadCurrentJson()">
+                                    🔄 Carregar JSON Atual
+                                </button>
+                                <button class="btn btn-warning" onclick="formatJson()">
+                                    ✨ Format JSON
+                                </button>
+                            </div>
+                            
+                            <div class="action-title" style="margin-top: 25px;">⚡ Ações Rápidas</div>
+                            <div class="btn-group">
+                                <div class="btn-row">
+                                    <button class="btn btn-secondary" onclick="downloadJson()">
+                                        📥 Download
+                                    </button>
+                                    <button class="btn btn-error" onclick="resetToDefault()">
+                                        🔄 Restaurar
+                                    </button>
+                                </div>
+                                <a href="/" class="btn">
+                                    🎮 Voltar ao Quiz
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Upload de Arquivo -->
+            <div id="upload" class="tab-content">
+                <h3>Upload de Arquivo JSON</h3>
+                <p>Faça upload de um arquivo JSON com as questões:</p>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="upload-area" id="uploadArea">
+                            <p>📁 Arraste e solte um arquivo JSON aqui ou</p>
+                            <input type="file" id="fileInput" accept=".json" style="display: none;">
+                            <button class="btn" onclick="document.getElementById('fileInput').click()">
+                                Selecione um Arquivo
+                            </button>
+                        </div>
+
+                        <div id="fileInfo" style="display: none; margin-top: 15px; padding: 15px; background: var(--bg-dark); border-radius: 8px;">
+                            <strong>Arquivo selecionado:</strong> <span id="fileName"></span>
+                        </div>
+
+                        <button class="btn btn-success" onclick="uploadFile()" style="margin-top: 15px;">
+                            ⬆️ Fazer Upload
+                        </button>
+                    </div>
+                    
+                    <div class="column">
+                        <div class="action-panel">
+                            <div class="action-title">💡 Informações</div>
+                            <p><strong>Formato esperado:</strong></p>
+                            <pre style="background: #1a202c; padding: 15px; border-radius: 5px; font-size: 0.8em; overflow-x: auto;">
+[
+  {
+    "id": 1,
+    "pergunta": "Texto da pergunta...",
+    "resposta_correta": "Opção Correta",
+    "opcoes_disponiveis": ["Opção A", "Opção B"],
+    "explicacao_feedback": "Explicação detalhada...",
+    "topico": "Direito",
+    "nivel": "Básico"
+  }
+]</pre>
+                            <div class="btn-group" style="margin-top: 15px;">
+                                <a href="/api/download-json" class="btn btn-secondary" target="_blank">
+                                    📥 Baixar Modelo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Visualizar Questões -->
+            <div id="questoes" class="tab-content">
+                <h3>Questões Carregadas ({{ total_questoes }})</h3>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="questoes-list">
+                            {% for questao in questões %}
+                            <div class="questao-item">
+                                <strong>#{{ questao.id }} - {{ questao.topico }}</strong>
+                                <p style="margin: 8px 0; font-size: 0.9em;">{{ questao.pergunta[:100] }}...</p>
+                                <div style="font-size: 0.8em; color: #ccc;">
+                                    <span class="badge" style="background: #059669; padding: 2px 8px; border-radius: 12px; margin-right: 5px;">
+                                        {{ questao.nivel }}
+                                    </span>
+                                    Resposta: {{ questao.resposta_correta }}
+                                </div>
+                                <div style="font-size: 0.75em; color: #999; margin-top: 5px;">
+                                    Opções: {{ questao.opcoes_disponiveis|join(', ') }}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="column">
+                        <div class="action-panel">
+                            <div class="action-title">📊 Estatísticas</div>
+                            <div style="margin-bottom: 15px;">
+                                <strong>Total de Questões:</strong> {{ total_questoes }}
+                            </div>
+                            
+                            <div class="action-title" style="margin-top: 25px;">🔧 Ferramentas</div>
+                            <div class="btn-group">
+                                <button class="btn" onclick="showTab('editor')">
+                                    📝 Editar JSON
+                                </button>
+                                <button class="btn btn-success" onclick="loadCurrentJson()">
+                                    🔄 Recarregar Dados
+                                </button>
+                                <a href="/" class="btn">
+                                    🎮 Testar Quiz
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFile = null;
+
+        // Sistema de tabs
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Carregar JSON atual
+        async function loadCurrentJson() {
+            try {
+                const response = await fetch('/api/current-json');
+                const data = await response.json();
+                document.getElementById('jsonEditor').value = JSON.stringify(data, null, 2);
+                showAlert('JSON atual carregado com sucesso!', 'success');
+            } catch (error) {
+                showAlert('Erro ao carregar JSON: ' + error, 'error');
+            }
+        }
+
+        // Salvar JSON
+        async function saveJson() {
+            const jsonData = document.getElementById('jsonEditor').value;
+            
+            try {
+                // Validação básica
+                JSON.parse(jsonData);
+                
+                const response = await fetch('/api/save-json', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ json_data: jsonData })
+                });
+                
+                const result = await response.json();
+                showAlert(result.message, 'success');
+                
+                // Atualiza a página após 2 segundos
+                setTimeout(() => location.reload(), 2000);
+            } catch (error) {
+                showAlert('Erro ao salvar JSON: ' + error, 'error');
+            }
+        }
+
+        // Upload de arquivo
+        function setupUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileSelect(files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+        }
+
+        function handleFileSelect(file) {
+            if (!file.name.endsWith('.json')) {
+                showAlert('Por favor, selecione apenas arquivos JSON.', 'error');
+                return;
+            }
+
+            currentFile = file;
+            document.getElementById('fileName').textContent = file.name + ' (' + (file.size / 1024).toFixed(2) + ' KB)';
+            document.getElementById('fileInfo').style.display = 'block';
+        }
+
+        async function uploadFile() {
+            if (!currentFile) {
+                showAlert('Por favor, selecione um arquivo primeiro.', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', currentFile);
+
+            try {
+                const response = await fetch('/api/upload-json', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                showAlert(result.message, 'success');
+                
+                // Atualiza a página após 2 segundos
+                setTimeout(() => location.reload(), 2000);
+            } catch (error) {
+                showAlert('Erro no upload: ' + error, 'error');
+            }
+        }
+
+        // Outras funções
+        function formatJson() {
+            try {
+                const jsonData = JSON.parse(document.getElementById('jsonEditor').value);
+                document.getElementById('jsonEditor').value = JSON.stringify(jsonData, null, 2);
+                showAlert('JSON formatado com sucesso!', 'success');
+            } catch (error) {
+                showAlert('Erro ao formatar JSON: ' + error, 'error');
+            }
+        }
+
+        async function resetToDefault() {
+            if (!confirm('Tem certeza que deseja restaurar os dados padrão? Isso sobrescreverá o arquivo atual.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/reset-to-default', { method: 'POST' });
+                const result = await response.json();
+                showAlert(result.message, 'success');
+                setTimeout(() => location.reload(), 2000);
+            } catch (error) {
+                showAlert('Erro ao restaurar: ' + error, 'error');
+            }
+        }
+
+        function downloadJson() {
+            window.open('/api/download-json', '_blank');
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = type === 'success' ? 
+                document.getElementById('alertSuccess') : 
+                document.getElementById('alertError');
+            
+            alertDiv.textContent = message;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            setupUploadArea();
+            loadCurrentJson(); // Carrega o JSON atual automaticamente
+        });
+    </script>
+</body>
+</html>

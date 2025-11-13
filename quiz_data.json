@@ -1,182 +1,62 @@
 [
-    {
-      "id": 1,
-      "pergunta": "A rigidez constitucional é um pressuposto para a existência do controle de constitucionalidade.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "A rigidez constitucional é fundamental para que exista a supremacia formal da Constituição, exigindo um mecanismo de controle para garantir que as normas infraconstitucionais sejam compatíveis com ela.",
-      "topico": "Direito Constitucional",
-      "nivel": "Básico"
-    },
-    {
-      "id": 2,
-      "pergunta": "O controle de constitucionalidade pode ser exercido em sistemas de constituição flexível apenas quando há vício formal na elaboração da norma.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "Mesmo em sistemas com constituição flexível, a doutrina reconhece a possibilidade de controle de constitucionalidade quando há vício formal, como desrespeito ao processo legislativo.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 3,
-      "pergunta": "A inconstitucionalidade parcial ocorre quando todo o ato normativo é considerado inválido.",
-      "resposta_correta": "Errado",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "A inconstitucionalidade parcial ocorre quando apenas parte do ato normativo é considerada inválida, preservando as demais partes que não apresentam vício.",
-      "topico": "Direito Constitucional",
-      "nivel": "Básico"
-    },
-    {
-      "id": 4,
-      "pergunta": "O Poder Judiciário no Brasil pode declarar a inconstitucionalidade de uma única palavra ou expressão dentro de um artigo de lei.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "No Brasil, o princípio da parcelaridade permite que o Judiciário declare a inconstitucionalidade parcial até de palavras isoladas, desde que não modifique o sentido e alcance da norma.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 5,
-      "pergunta": "A declaração de inconstitucionalidade parcial pode modificar o sentido e o alcance da lei para corrigir sua interpretação.",
-      "resposta_correta": "Errado",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "A declaração de inconstitucionalidade parcial não pode alterar o sentido da norma, pois isso violaria a separação dos Poderes e caracterizaria atuação legislativa pelo Judiciário.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 6,
-      "pergunta": "Atos normativos primários retiram seu fundamento de validade diretamente do texto constitucional.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "Atos normativos primários, como leis ordinárias e complementares, têm validade diretamente vinculada à Constituição, sendo passíveis de controle de constitucionalidade direto.",
-      "topico": "Direito Constitucional",
-      "nivel": "Básico"
-    },
-    {
-      "id": 7,
-      "pergunta": "A inconstitucionalidade indireta ocorre quando um ato normativo secundário viola diretamente o texto constitucional.",
-      "resposta_correta": "Errado",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "A inconstitucionalidade indireta ocorre quando um ato secundário (como um decreto) viola a Constituição, mas sua validade depende da norma primária, configurando uma ofensa indireta.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 8,
-      "pergunta": "A inconstitucionalidade por arrastamento implica que normas dependentes da norma principal considerada inconstitucional também serão declaradas inconstitucionais.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "Quando uma norma principal é declarada inconstitucional, as normas acessórias dela dependentes perdem validade por inconstitucionalidade 'por arrastamento'.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 9,
-      "pergunta": "No Brasil, o STF pode declarar a inconstitucionalidade de dispositivos que não foram objeto de impugnação, desde que exista relação de dependência com a norma atacada.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "O STF, ao aplicar a inconstitucionalidade por arrastamento, pode atingir normas não impugnadas originalmente se estiverem vinculadas à norma principal declarada inconstitucional.",
-      "topico": "Direito Constitucional",
-      "nivel": "Avançado"
-    },
-    {
-      "id": 10,
-      "pergunta": "A inconstitucionalidade originária ocorre quando a norma objeto da impugnação é anterior à norma parâmetro constitucional.",
-      "resposta_correta": "Errado",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "A inconstitucionalidade originária ocorre quando a norma parâmetro é anterior à norma objeto da impugnação, ou seja, a norma impugnada já nasce incompatível com a Constituição vigente.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 11,
-      "pergunta": "Segundo o STF, o ordenamento jurídico brasileiro admite a existência da inconstitucionalidade superveniente.",
-      "resposta_correta": "Errado",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "O STF entende que não existe inconstitucionalidade superveniente no Brasil; a inconstitucionalidade é congênita e acompanha a lei desde sua origem.",
-      "topico": "Direito Constitucional",
-      "nivel": "Avançado"
-    },
-    {
-      "id": 12,
-      "pergunta": "O controle de constitucionalidade concentrado está concentrado na competência de um único órgão, geralmente o STF, no Brasil.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "No controle concentrado, a fiscalização da constitucionalidade fica restrita a um órgão específico, como o STF, diferente do controle difuso, que pode ser exercido por qualquer juiz.",
-      "topico": "Direito Constitucional",
-      "nivel": "Básico"
-    },
-    {
-      "id": 13,
-      "pergunta": "O controle de constitucionalidade difuso pode ser exercido por qualquer juiz ou tribunal do país.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "No modelo difuso, qualquer magistrado pode analisar a constitucionalidade de normas em casos concretos, o que caracteriza o sistema adotado pelo Brasil (controle misto).",
-      "topico": "Direito Constitucional",
-      "nivel": "Básico"
-    },
-    {
-      "id": 14,
-      "pergunta": "No controle difuso, a alegação de inconstitucionalidade deve constar como pedido principal da ação judicial.",
-      "resposta_correta": "Errado",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "No controle difuso, a inconstitucionalidade normalmente surge como questão incidental, não sendo o objeto principal da ação, mas uma exceção necessária para decisão do caso.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 15,
-      "pergunta": "A ação civil pública pode ser utilizada como instrumento para controle incidental de constitucionalidade, desde que a questão constitucional seja prejudicial à resolução do litígio principal.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "A jurisprudência do STF reconhece que a ação civil pública pode suscitar controle difuso incidental, desde que a questão constitucional não seja o objeto principal da ação.",
-      "topico": "Direito Constitucional",
-      "nivel": "Avançado"
-    },
-    {
-      "id": 16,
-      "pergunta": "O princípio do pedido determina que o STF deve examinar apenas os dispositivos legais expressamente impugnados na petição inicial.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "No controle concentrado, o STF em regra se limita a examinar a constitucionalidade dos dispositivos mencionados no pedido inicial, salvo exceções como a inconstitucionalidade por arrastamento.",
-      "topico": "Direito Constitucional",
-      "nivel": "Avançado"
-    },
-    {
-      "id": 17,
-      "pergunta": "A teoria da nulidade no direito brasileiro foi flexibilizada, permitindo efeitos prospectivos (ex nunc) em declarações de inconstitucionalidade.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "Embora a teoria da nulidade tradicionalmente determinasse efeitos retroativos (ex tunc), o direito brasileiro flexibilizou essa regra, admitindo efeitos ex nunc em certos casos.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 18,
-      "pergunta": "O veto parcial do Presidente da República pode abranger apenas parte de um artigo de lei, assim como a declaração de inconstitucionalidade parcial pelo Judiciário.",
-      "resposta_correta": "Errado",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "O veto parcial presidencial deve abranger texto integral de artigo, parágrafo, inciso ou alínea, enquanto o Judiciário pode declarar inconstitucionalidade parcial até de palavras isoladas.",
-      "topico": "Direito Constitucional",
-      "nivel": "Intermediário"
-    },
-    {
-      "id": 19,
-      "pergunta": "As constituições flexíveis permitem que qualquer lei ordinária modifique o texto constitucional, o que inviabiliza o controle de constitucionalidade.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "Em regimes de constituição flexível, as leis ordinárias podem modificar a Constituição, eliminando a necessidade e possibilidade de controle de constitucionalidade.",
-      "topico": "Direito Constitucional",
-      "nivel": "Básico"
-    },
-    {
-      "id": 20,
-      "pergunta": "A existência de um mecanismo de fiscalização da constitucionalidade das leis é essencial para garantir a supremacia da Constituição.",
-      "resposta_correta": "Certo",
-      "opcoes_disponiveis": ["Certo", "Errado"],
-      "explicacao_feedback": "Sem um mecanismo que permita anular atos inconstitucionais, a Constituição perderia sua força normativa e se tornaria apenas uma declaração de vontade do Poder Constituinte.",
-      "topico": "Direito Constitucional",
-      "nivel": "Básico"
-    }
-  ]
+  {
+    "id": 21,
+    "pergunta": "Um vício formal na elaboração da norma legislativa gera, em regra, a inconstitucionalidade total do ato normativo.",
+    "resposta_correta": "Certo",
+    "opcoes_disponiveis": [
+      "Certo",
+      "Errado"
+    ],
+    "explicacao_feedback": "Na doutrina, o vício formal, como o descumprimento do processo legislativo, normalmente acarreta a inconstitucionalidade total do ato normativo, embora haja exceções para inconstitucionalidade parcial.",
+    "topico": "Direito Constitucional",
+    "nivel": "Intermediário"
+  },
+  {
+    "id": 22,
+    "pergunta": "O princípio da separação dos Poderes impede que o Poder Judiciário atue como legislador positivo ao modificar o sentido da norma ao declarar sua inconstitucionalidade parcial.",
+    "resposta_correta": "Certo",
+    "opcoes_disponiveis": [
+      "Certo",
+      "Errado"
+    ],
+    "explicacao_feedback": "A declaração de inconstitucionalidade parcial não pode alterar o conteúdo ou sentido da norma, sob pena de violar o princípio da separação dos Poderes, que proíbe o Judiciário de legislar.",
+    "topico": "Direito Constitucional",
+    "nivel": "Avançado"
+  },
+  {
+    "id": 23,
+    "pergunta": "A inconstitucionalidade direta ocorre quando um ato normativo secundário viola diretamente o texto constitucional.",
+    "resposta_correta": "Errado",
+    "opcoes_disponiveis": [
+      "Certo",
+      "Errado"
+    ],
+    "explicacao_feedback": "A inconstitucionalidade direta ocorre quando atos normativos primários violam a Constituição; atos secundários geram inconstitucionalidade indireta, pois sua validade depende da norma primária.",
+    "topico": "Direito Constitucional",
+    "nivel": "Intermediário"
+  },
+  {
+    "id": 24,
+    "pergunta": "A existência de uma Constituição escrita e rígida é um dos pressupostos para o controle de constitucionalidade segundo a doutrina.",
+    "resposta_correta": "Certo",
+    "opcoes_disponiveis": [
+      "Certo",
+      "Errado"
+    ],
+    "explicacao_feedback": "A doutrina aponta que o controle de constitucionalidade pressupõe a existência de uma Constituição escrita e rígida, pois apenas assim se justifica a supremacia formal e o controle das normas infraconstitucionais.",
+    "topico": "Direito Constitucional",
+    "nivel": "Básico"
+  },
+  {
+    "id": 25,
+    "pergunta": "No modelo de controle concentrado, a fiscalização da constitucionalidade das leis está distribuída entre vários órgãos do Poder Judiciário.",
+    "resposta_correta": "Errado",
+    "opcoes_disponiveis": [
+      "Certo",
+      "Errado"
+    ],
+    "explicacao_feedback": "No controle concentrado, a competência para fiscalização está concentrada em um único órgão, como o STF, diferentemente do controle difuso, que pode ser exercido por qualquer juiz ou tribunal.",
+    "topico": "Direito Constitucional",
+    "nivel": "Intermediário"
+  }
+]
