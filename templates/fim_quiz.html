@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Concluído!</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #f9fafb; 
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container { 
+            max-width: 600px; 
+            background: #374151; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid #4b5563;
+        }
+        
+        .resultado {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .pontuacao {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .feedback {
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="resultado">
+            {% set percentual = (acertos_total / total_perguntas * 100) %}
+            {% if percentual >= 80 %}
+                🎉 Excelente!
+            {% elif percentual >= 60 %}
+                👍 Bom Trabalho!
+            {% else %}
+                💪 Continue Estudando!
+            {% endif %}
+        </div>
+        
+        <div class="pontuacao">
+            {{ acertos_total }}/{{ total_perguntas }}
+        </div>
+        
+        <div style="font-size: 1.2em; margin-bottom: 20px;">
+            {{ "%.1f"|format(percentual) }}% de acertos
+        </div>
+
+        {% if feedback %}
+            <div class="feedback">
+                <strong>Última questão:</strong><br>
+                {{ feedback.mensagem|safe }}<br>
+                {% if feedback.explicacao %}
+                    <div style="margin-top: 10px; padding-left: 10px; border-left: 3px solid #2563eb;">
+                        {{ feedback.explicacao|safe }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div>
+            <button onclick="location.href='/'">🔄 Reiniciar Quiz</button>
+            <button onclick="location.href='/reload-data'">📁 Recarregar Dados</button>
+        </div>
+    </div>
+</body>
+</html>
